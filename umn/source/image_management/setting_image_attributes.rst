@@ -10,7 +10,7 @@ Scenario
 
 After uploading an image, you can set image attributes, including its type (public or private) and description.
 
-Public images can be pulled by all users; whereas the access to private images requires corresponding permissions. You can add permissions, namely, read, write, and manage, to allow users to access your private images. For details, see :ref:`Granting Permissions for a Specific Image <swr_01_0015__section851514354541>`.
+Public images can be pulled by all users; whereas the access to private images requires corresponding permissions. You can grant permissions (read, edit, or manage) to users for accessing your private images. For details, see :ref:`Granting Permissions for a Specific Image <swr_01_0015__section851514354541>`.
 
 Procedure
 ---------

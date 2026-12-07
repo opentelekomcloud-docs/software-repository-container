@@ -6,7 +6,7 @@ Auditing
 ========
 
 -  :ref:`SWR Operations Supported by CTS <swr_01_0084>`
--  :ref:`Viewing CTS Traces in the Trace List <cts_02_0002>`
+-  :ref:`Viewing CTS Traces in the Trace List <swr_01_0085>`
 
 .. toctree::
    :maxdepth: 1

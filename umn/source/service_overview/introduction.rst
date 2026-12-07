@@ -9,24 +9,20 @@ SoftWare Repository for Container (SWR) allows you to easily manage the full lif
 
 SWR can either work with CCE or be used as an independent container image repository.
 
-
-.. figure:: /_static/images/en-us_image_0000001200534503.png
-   :alt: **Figure 1** How SWR works
-
-   **Figure 1** How SWR works
+|image1|
 
 Features
 --------
 
 -  **Full lifecycle management of images**
 
-   SWR manages the whole lifecycle of your container images, including push, pull, and deletion.
+   SWR manages the entire lifecycle of your container images, such as image push, pull, and deletion.
 
 -  **Private image repository and access control**
 
-   Private image repository and fine-grained permission management allow you to grant different access permissions, namely, read, write, and edit, to different users.
+   SWR provides private image repositories with fine-grained permission management, allowing different users to be granted appropriate access permissions (read, edit, or manage).
 
--  **Large scale image pull acceleration**
+-  **Large-scale image pull acceleration**
 
    SWR uses the image pull acceleration technology to ensure faster image pull for CCE clusters in high concurrency scenarios.
 
@@ -42,3 +38,5 @@ The cloud platform provides a web-based management console and HTTPS-based APIs 
 -  Using the management console
 
    For other operations, access SWR through the management console.
+
+.. |image1| image:: /_static/images/en-us_image_0000002533953233.png

@@ -6,7 +6,7 @@ General FAQs
 ============
 
 -  :ref:`What Is SWR? <swr_faq_1011>`
--  :ref:`About SWR <swr_faq_0021>`
+-  :ref:`About SWR <swr_faq_0013>`
 -  :ref:`How Do I Create a Container Image? <swr_faq_0012>`
 -  :ref:`How Do I Create an Image Package? <swr_faq_0004>`
 -  :ref:`Are There Quotas for SWR Resources? <swr_faq_0014>`

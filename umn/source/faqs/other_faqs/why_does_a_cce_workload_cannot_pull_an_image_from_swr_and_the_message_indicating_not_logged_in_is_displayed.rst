@@ -1,6 +1,6 @@
-:original_name: swr_faq_0040.html
+:original_name: swr_faq_2007.html
 
-.. _swr_faq_0040:
+.. _swr_faq_2007:
 
 Why Does a CCE Workload Cannot Pull an Image from SWR and the Message Indicating "Not Logged In" Is Displayed?
 ==============================================================================================================
@@ -11,7 +11,7 @@ Example:
 
 .. code-block::
 
-   apiVersion: extensions/v1beta1
+   apiVersion: apps/v1
    kind: Deployment
    metadata:
      name: nginx

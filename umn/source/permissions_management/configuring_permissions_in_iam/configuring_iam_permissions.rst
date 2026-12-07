@@ -15,10 +15,10 @@ If your account does not need individual IAM users, you may skip this section.
 
 This section describes the procedure for granting permissions (see :ref:`Figure 1 <swr_01_0072__fig5293113815405>`).
 
-Prerequisite
-------------
+Prerequisites
+-------------
 
-Learn about the permissions supported by SWR and choose policies or roles based on your requirements.
+Before granting permissions to a user group, review the available SWR permissions and select those that meet your requirements.
 
 Process Flow
 ------------
@@ -34,7 +34,7 @@ Process Flow
 
    `Create a user group and assign permissions <https://docs.otc.t-systems.com/en-us/usermanual/iam/iam_01_0030.html>`__.
 
-   Create a user group on the IAM console, and assign the **SWR Administrator** policy to the group.
+   Create a user group on the IAM console and grant it the **SWR Administrator** permission.
 
 #. `Create an IAM user and add the user to a user group <https://docs.otc.t-systems.com/en-us/usermanual/iam/iam_01_0031.html>`__.
 
@@ -42,6 +42,8 @@ Process Flow
 
 #. `Log in <https://docs.otc.t-systems.com/en-us/usermanual/iam/iam_01_0552.html>`__ as the IAM user and verify permissions.
 
+   Log in to the management console as the created user. Switch to the authorized region. Perform the following operations. If they can be successfully performed, the permissions are successfully granted.
+
    a. Choose **Service List** > **Software Repository for Container**. The SWR console is displayed.
    b. In the navigation pane on the left, choose **Organization Management**, click **Create Organization** in the upper right corner, and enter an organization name to create an organization.
-   c. In the navigation pane on the left, choose **My Images**, click **Upload Through Client** in the upper right corner. Select the organization created in the previous step and a image file. The image is successfully uploaded.
+   c. In the navigation pane, choose **My Images**. Then, click **Upload Through SWR** in the upper right corner. Select the organization created in the previous step and choose a local image file to upload.

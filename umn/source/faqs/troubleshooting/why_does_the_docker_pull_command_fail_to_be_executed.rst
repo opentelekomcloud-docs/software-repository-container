@@ -49,9 +49,9 @@ Error: remote trust data does not exist
 denied: Not allow to login, upload or download image
 ----------------------------------------------------
 
-**Symptom**: When you pull an image from SWR through your container engine client, the operation fails with the following error message:
+**Symptom**: When you downloaded an image from SWR by using a container engine client, the operation failed with the following error message:
 
-**Not allow to login, upload or download image**
+"Not allow to login, upload images, or download images."
 
 **Possible cause**: You concurrently uploaded large numbers of images or frequently requested access to the service, and the system blacklisted you.
 

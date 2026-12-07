@@ -8,18 +8,23 @@ Change History
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
 | Release Date                      | Description                                                                                                                                  |
 +===================================+==============================================================================================================================================+
+| 2025-12-29                        | -  Added :ref:`Why Does an Image Fail to Be Pushed Through a Container Engine Client? <swr_faq_0006>`                                        |
+|                                   | -  Updated the constraints in :ref:`Uploading an Image Through a Container Engine Client <swr_01_0011>`.                                     |
+|                                   | -  Added notes to the scenario in :ref:`Sharing Private Images <swr_01_0026>`.                                                               |
+|                                   | -  Updated the constraints in :ref:`Constraints <swr_01_0102__section1037814489162>`.                                                        |
++-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
 | 2025-07-10                        | Added :ref:`SWR Operations Supported by CTS <swr_01_0084>`.                                                                                  |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
 | 2025-05-21                        | Updated:                                                                                                                                     |
 |                                   |                                                                                                                                              |
 |                                   | -  Added :ref:`Adding an Image Retention Policy <swr_01_0102>`.                                                                              |
-|                                   | -  Optimized the structure in :ref:`Permissions <swr_03_0005>`.                                                                              |
-|                                   | -  Added the constraints on shared images in :ref:`Notes and Constraints <swr_01_0026__section15251822105111>`.                              |
+|                                   | -  Optimized the structure in :ref:`Permissions Management <swr_03_0005>`.                                                                   |
+|                                   | -  Added the constraints on shared images in :ref:`Constraints <swr_01_0026__section15251822105111>`.                                        |
 |                                   | -  Fixed known issues.                                                                                                                       |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
-| 2024-10-31                        | -  Added :ref:`Permissions <swr_03_0005>`.                                                                                                   |
+| 2024-10-31                        | -  Added :ref:`Permissions Management <swr_03_0005>`.                                                                                        |
 |                                   | -  Added :ref:`Obtaining a Long-Term Valid containerd Pull/Push Command <swr_01_1001>`.                                                      |
-|                                   | -  Added FAQs about topics such as :ref:`Image Push <swr_faq_0039>`, :ref:`Image Pull <swr_faq_2011>`, and :ref:`Other FAQs <swr_faq_0038>`. |
+|                                   | -  Added FAQs about topics such as :ref:`Image Push <swr_faq_0039>`, :ref:`Image Pull <swr_faq_2005>`, and :ref:`Other FAQs <swr_faq_1002>`. |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
 | 2022-06-09                        | Added permission description in :ref:`User Permissions <swr_01_0015>`.                                                                       |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
@@ -30,7 +35,7 @@ Change History
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+
 | 2020-05-26                        | Updated:                                                                                                                                     |
 |                                   |                                                                                                                                              |
-|                                   | -  :ref:`Basics of Docker <swr_01_0006>`                                                                                                     |
+|                                   | -  :ref:`Container Engine Basics <swr_01_0006>`                                                                                              |
 |                                   | -  :ref:`Uploading an Image Through a Container Engine Client <swr_01_0011>`                                                                 |
 |                                   | -  :ref:`Configuring Image Permissions <swr_01_0015>`                                                                                        |
 +-----------------------------------+----------------------------------------------------------------------------------------------------------------------------------------------+

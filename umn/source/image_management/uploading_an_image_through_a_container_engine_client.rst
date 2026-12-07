@@ -8,12 +8,15 @@ Uploading an Image Through a Container Engine Client
 Scenario
 --------
 
-You can run **docker push** (Docker) or **ctr push** (containerd) on the server where the container engine client is installed to push an image to SWR.
+To push an image to SWR using a container engine client, run the **docker push** command (for Docker) or **ctr images push** command (for containerd) on the host where the client is installed.
 
-Notes and Constraints
----------------------
+Constraints
+-----------
 
-If you use Docker, the Docker version must be between 1.11.2 (included) and 24.0.9 (included). The size of each image layer cannot exceed 10 GB. You can push a maximum of 20 image layers concurrently.
+-  If a Docker container engine client is used to push images, the Docker version is 18.06 or later.
+-  Each image layer cannot exceed 50 GB.
+-  A single tenant can push a maximum of 20 image layers concurrently.
+-  Images that comply with the OCI specifications (v1.0 and v1.1) cannot be uploaded.
 
 Prerequisites
 -------------
@@ -56,7 +59,7 @@ Prerequisites
 Docker
 ------
 
-The following walks you through the steps of uploading an image to SWR through the client by taking the **nginx:v1** image built in :ref:`Basics of Docker <swr_01_0006>` as an example. The procedure is as follows:
+The following walks you through the steps of uploading an image to SWR through the client by taking the **nginx:v1** image built in :ref:`Container Engine Basics <swr_01_0006>` as an example. The procedure is as follows:
 
 #. .. _swr_01_0011__en-us_topic_0112596104_en-us_topic_0075378957_li58001655123:
 
@@ -70,7 +73,7 @@ The following walks you through the steps of uploading an image to SWR through t
 
       .. note::
 
-         -  A temporary login command is valid for 24 hours. For details about how to obtain a login command that will remain valid for a long term, see :ref:`Obtaining a Long-Term Docker Login Command <swr_01_1000>`. After you obtain a long-term valid login command, your temporary login commands will still be valid as long as they are in their validity periods.
+         -  You can set the temporary login command to expire between 15 minutes and 24 hours after creation. For a long-term login command, see :ref:`Obtaining a Long-Term Login Command or Image Pull/Push Command <swr_01_1000>`. After you obtain a long-term valid login command, your temporary login commands will still be valid as long as they are in their validity periods.
          -  The domain name at the end of the login command is the image repository address. Record the address for later use.
 
    c. Run the **docker login** command on your Docker client (a device that has Docker installed).
@@ -124,7 +127,7 @@ containerd
 
    .. note::
 
-      The command is only valid for six hours after it is generated. To obtain a long-term valid command, see :ref:`Obtaining a Long-Term Valid containerd Pull/Push Command <swr_01_1001>`.
+      You can set the temporary login command to expire between 15 minutes and 24 hours after creation. For details about how to obtain a long-term upload command, see :ref:`Obtaining a Long-Term Valid Login Command <swr_01_1000>`.
 
 #. Log in to the VM running containerd as the **root** user.
 
