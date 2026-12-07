@@ -5,8 +5,8 @@
 Querying All API Versions
 =========================
 
-Description
------------
+Function
+--------
 
 Query all API versions.
 
@@ -25,13 +25,16 @@ Request Parameters
 
 .. table:: **Table 1** Request header parameters
 
-   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                                                              |
-   +=================+=================+=================+==========================================================================================================+
-   | Content-Type    | Yes             | String          | Message body type (format). The value can be **application/json** or **charset=utf-8 application/json**. |
-   |                 |                 |                 |                                                                                                          |
-   |                 |                 |                 | Default value: **application/json**                                                                      |
-   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+-----------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                   |
+   +=================+=================+=================+===============================================+
+   | Content-Type    | Yes             | String          | Message body type (format). The value can be: |
+   |                 |                 |                 |                                               |
+   |                 |                 |                 | -  **application/json;charset=utf-8**         |
+   |                 |                 |                 | -  **application/json**                       |
+   |                 |                 |                 |                                               |
+   |                 |                 |                 | Default value: **application/json**           |
+   +-----------------+-----------------+-----------------+-----------------------------------------------+
 
 Response Parameters
 -------------------
@@ -63,7 +66,7 @@ Response Parameters
    |                       |                                                                              |                                                                                               |
    |                       |                                                                              | -  **CURRENT**: The version is the primary version.                                           |
    |                       |                                                                              | -  **SUPPORTED**: The version is an earlier version, but it is still supported.               |
-   |                       |                                                                              | -  **DEPRECATED**: The version is a deprecated version, which may be deleted later.           |
+   |                       |                                                                              | -  **DEPRECATED**: The version is deprecated, which may be deleted later.                     |
    +-----------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+
    | updated               | String                                                                       | Version release time in UTC. For example, the release time of v1 is **2014-06-28T12:20:21Z**. |
    +-----------------------+------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------+

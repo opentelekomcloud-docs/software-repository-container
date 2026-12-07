@@ -11,6 +11,8 @@ Image Repository Management
 -  :ref:`Querying the Brief Information on an Image Repository <swr_02_0033>`
 -  :ref:`Querying Image Repositories <swr_02_0034>`
 -  :ref:`Querying Shared Images <swr_02_0075>`
+-  :ref:`Querying the List of Shared Image Repositories (V3) <swr_02_0127>`
+-  :ref:`Querying the Image Repository List (V3) <swr_02_0126>`
 
 .. toctree::
    :maxdepth: 1
@@ -22,3 +24,5 @@ Image Repository Management
    querying_the_brief_information_on_an_image_repository
    querying_image_repositories
    querying_shared_images
+   querying_the_list_of_shared_image_repositories_v3
+   querying_the_image_repository_list_v3

@@ -5,8 +5,8 @@
 Querying Tenant Resource Statistics
 ===================================
 
-Description
------------
+Function
+--------
 
 Query tenant resource statistics.
 
@@ -22,38 +22,61 @@ GET /v2/manage/reports/{resource_type}/{frequency}
 
 .. table:: **Table 1** Path parameters
 
-   ============= ========= ====== ===============
-   Parameter     Mandatory Type   Description
-   ============= ========= ====== ===============
-   resource_type Yes       String Resource type.
-   frequency     Yes       String Frequency type.
-   ============= ========= ====== ===============
+   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                      |
+   +=================+=================+=================+==================================================================================+
+   | resource_type   | Yes             | String          | Resource type.                                                                   |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | The options are as follows:                                                      |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | -  **store**: remaining storage space                                            |
+   |                 |                 |                 | -  **downflow**: download traffic on the Internet                                |
+   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------+
+   | frequency       | Yes             | String          | **Definition**                                                                   |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | Frequency type, which specifies the frequency at which report data is collected. |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | **Constraints**                                                                  |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | N/A                                                                              |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | **Range**                                                                        |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | -  **daily**: by day                                                             |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | -  **weekly**: by week                                                           |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | -  **monthly**: by month                                                         |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | **Default Value**                                                                |
+   |                 |                 |                 |                                                                                  |
+   |                 |                 |                 | N/A                                                                              |
+   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------+
 
 Request Parameters
 ------------------
 
 .. table:: **Table 2** Request header parameters
 
-   +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                                                      |
-   +=================+=================+=================+==================================================================================================+
-   | Content-Type    | Yes             | String          | Message body type (format). Possible values:                                                     |
-   |                 |                 |                 |                                                                                                  |
-   |                 |                 |                 | application/json;charset=utf-8                                                                   |
-   |                 |                 |                 |                                                                                                  |
-   |                 |                 |                 | application/json                                                                                 |
-   +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------+
-   | X-Auth-Token    | Yes             | String          | User token.                                                                                      |
-   |                 |                 |                 |                                                                                                  |
-   |                 |                 |                 | It can be obtained by calling the IAM API (value of **X-Subject-Token** in the response header). |
-   +-----------------+-----------------+-----------------+--------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                                                                                           |
+   +=================+=================+=================+=======================================================================================================================================================+
+   | Content-Type    | Yes             | String          | Message body type (format). The value can be:                                                                                                         |
+   |                 |                 |                 |                                                                                                                                                       |
+   |                 |                 |                 | -  **application/json;charset=utf-8**                                                                                                                 |
+   |                 |                 |                 | -  **application/json**                                                                                                                               |
+   +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | X-Auth-Token    | Yes             | String          | User token.                                                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                       |
+   |                 |                 |                 | The token can be obtained through the IAM API used to obtain a user token. The value of **X-Subject-Token** in the response header is the user token. |
+   +-----------------+-----------------+-----------------+-------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Response Parameters
 -------------------
 
 **Status code: 200**
 
-.. table:: **Table 3** Response body parameter
+.. table:: **Table 3** Response body parameters
 
    +-----------+----------------------------------------------------------------------------------------------------+-------------+
    | Parameter | Type                                                                                               | Description |
@@ -77,14 +100,14 @@ Example Request
 
 .. code-block:: text
 
-   GET https://{endpoint}/v2/reports/{resource_type}/{frequency}
+   GET https://{endpoint}/v2/manage/reports/{resource_type}/{frequency}
 
 Example Response
 ----------------
 
 **Status code: 200**
 
-Query tenant resource statistics.
+Tenant resource statistics obtained.
 
 .. code-block::
 
@@ -99,14 +122,14 @@ Query tenant resource statistics.
 Status Codes
 ------------
 
-============ ======================
-Status Codes Description
-============ ======================
-200          Succeeded.
-400          Request error.
-401          Authentication failed.
-500          Internal error.
-============ ======================
+=========== ====================================
+Status Code Description
+=========== ====================================
+200         Tenant resource statistics obtained.
+400         Request error.
+401         Authentication failed.
+500         Internal error.
+=========== ====================================
 
 Error Codes
 -----------
