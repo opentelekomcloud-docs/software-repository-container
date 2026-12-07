@@ -1,6 +1,6 @@
-:original_name: swr_faq_0021.html
+:original_name: swr_faq_0013.html
 
-.. _swr_faq_0021:
+.. _swr_faq_0013:
 
 About SWR
 =========
@@ -20,7 +20,7 @@ Does SWR Support Querying the CPU Architecture (x86 or Arm) of an Image?
 
 -  For a public image, you can log in to the SWR console, go to the image center, search for the target image, and view its details, including the architectures supported by the image.
 
--  For a private image, you can Run **docker inspect** **[Image name:Version name]** to query the image architecture.
+-  For a private image, you can run **docker inspect** **[image-name:tag-name]** to query the image architecture.
 
 *Example:* **docker inspect openjdk:7**\ *.*
 

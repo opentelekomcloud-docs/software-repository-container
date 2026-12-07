@@ -12,10 +12,15 @@ You can share your **private images** with other accounts and grant the accounts
 
 A user under the account with which you shared the image can then log in to the SWR console to view the image by clicking **My Images** > **Images From Others**. On the tab, the user can click the target image to check its details, such as the image tag and image pull command.
 
+.. caution::
+
+   -  Images shared by other accounts can only be downloaded.
+   -  Images are shared with all users in the target account.
+
 .. _swr_01_0026__section15251822105111:
 
-Notes and Constraints
----------------------
+Constraints
+-----------
 
 -  Only private images can be shared. Public images cannot be shared.
 -  Only users authorized to manage the private images can share images. The users with whom you share your images only have the read-only permission, which only allows them to pull the images.

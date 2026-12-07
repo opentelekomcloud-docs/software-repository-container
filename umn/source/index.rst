@@ -8,7 +8,7 @@ Software Repository for Containers - User Guide
    service_overview/index
    overview
    permissions_management/index
-   basics_of_docker
+   container_engine_basics
    organization_management
    image_management/index
    auditing/index

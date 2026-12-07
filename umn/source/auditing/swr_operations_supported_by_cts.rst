@@ -15,7 +15,7 @@ With CTS, you can record operations associated with SWR for future query, audit,
 Key Operations Recorded by CTS
 ------------------------------
 
-.. table:: **Table 1** SWR Shared Edition operations recorded by CTS
+.. table:: **Table 1** SWR Basic Edition operations recorded by CTS
 
    +----------------------------------------------------------------+-----------------------------+-----------------------------------+
    | Operation                                                      | Resource Type               | Trace Name                        |

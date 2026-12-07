@@ -33,15 +33,17 @@ Procedure:
 
    For example, start a CentOS container in the interactive mode.
 
-   **docker run -it centos**
+   .. code-block::
+
+      docker run -it centos
 
 #. Run the following commands to install the target software:
 
-   **yum install XXX**
+   .. code-block::
 
-   **git clone https://github.com/lh3/bwa.git**
-
-   **cd bwa;make**
+      yum install XXX
+      git clone https://github.com/lh3/bwa.git
+      cd bwa;make
 
    .. note::
 
@@ -51,7 +53,9 @@ Procedure:
 
 5. Create a snapshot.
 
-   **docker commit -m "xx" -a "test" container-id test/image:tag**
+   .. code-block::
+
+      docker commit -m "xx" -a "test" container-id test/image:tag
 
    -  **-a**: indicates the author of the base image.
    -  **container-id**: indicates the ID of the container you have started in step :ref:`2 <swr_faq_0012__li118181720511>`. You can run the **docker ps -a** command to query the container ID.
@@ -67,7 +71,7 @@ Approach 2: Creating a Dockerfile to Build an Image
 
 This approach is suitable for images that will be frequently updated. In :ref:`Approach 1 <swr_faq_0012__section1017412550210>`, you create a snapshot of the whole container. This could be demanding if you need to frequently update your images. In this case, :ref:`Approach 2 <swr_faq_0012__section1690134131216>` is put forward to automate the image build process.
 
-The idea behind :ref:`Approach 2 <swr_faq_0012__section1690134131216>` is to write the process of :ref:`Approach 1 <swr_faq_0012__section1017412550210>` into a Dockerfile and then run the **docker build -t test/image:tag.** command to automatically build an image from the Dockerfile. In the preceding command, **.** indicates the path to the Dockerfile.
+The idea behind :ref:`Approach 2 <swr_faq_0012__section1690134131216>` is to write the process of :ref:`Approach 1 <swr_faq_0012__section1017412550210>` into a Dockerfile and then run the **docker build -t test/image:tag .** command to automatically build an image from the Dockerfile. In the preceding command, **.** indicates the path to the Dockerfile.
 
 
 .. figure:: /_static/images/en-us_image_0165153805.png
@@ -176,7 +180,9 @@ Basic Syntax of Dockerfile
 
    Example:
 
-   **docker run -e WEBAPP_PORT=8000 -e WEBAPP_HOST=www.example.com ...**
+   .. code-block::
+
+      docker run -e WEBAPP_PORT=8000 -e WEBAPP_HOST=www.example.com ...
 
 -  CMD:
 
@@ -190,11 +196,13 @@ Basic Syntax of Dockerfile
 
       -  **ENTRYPOINT [ "ls", "-l"]**: The program and parameter for starting a container are set to be **ls** and **-l** respectively.
       -  **docker run centos**: The **docker run centos ls -l** command is run by default for starting a CentOS container.
-      -  **docker run centos -a**: When the **-a** parameter is added for starting a CentOS container, the **docker run centos ls -l -a** command is run by default.
+      -  **docker run centos -a**: When **-a** is added for starting a CentOS container, the **docker run centos ls -l -a** command is run by default.
 
    -  If the Dockerfile specifies that the default command for starting a container is **--entrypoint** but you need to replace the default command, you can add **--entrypoint** parameters to replace the configuration specified in Dockerfile. Example:
 
-      **docker run gutianlangyu/test --entrypoint echo "hello world"**
+      .. code-block::
+
+         docker run --entrypoint echo gutianlangyu/test "hello world"
 
 -  USER:
 
@@ -206,4 +214,4 @@ Basic Syntax of Dockerfile
 
    Using the FROM instruction to build a child image based on the parent image created by the Dockerfile:
 
-   **ONBUILD ADD. /app/src**: The **ADD. /app/src** command is automatically executed.
+   **ONBUILD ADD . /app/src**: The **ADD . /app/src** command is automatically executed.

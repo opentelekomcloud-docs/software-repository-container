@@ -1,6 +1,6 @@
-:original_name: swr_faq_2011.html
+:original_name: swr_faq_2005.html
 
-.. _swr_faq_2011:
+.. _swr_faq_2005:
 
 Image Pull
 ==========
@@ -13,7 +13,7 @@ Currently, SWR does not provide an API for pulling images. You can use a contain
 Where Are the Images Pulled by docker pull Stored?
 --------------------------------------------------
 
-Images pulled by running the **docker pull** command are stored on your local hosts. You can run the **docker save** command to save images into TAR archive files.
+Images pulled by running the **docker pull** command are stored on your local host. You can run the **docker save** command to save images into TAR archive files.
 
 Can I Pull Images on the SWR Console to a Local PC?
 ---------------------------------------------------

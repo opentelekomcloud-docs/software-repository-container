@@ -15,10 +15,13 @@ You can add a retention policy to an image in SWR to automatically delete any un
 
 You can configure filters for your retention policy to prevent certain image tags from being affected by the retention policy.
 
-Notes and Constraints
----------------------
+.. _swr_01_0102__section1037814489162:
 
-Only one retention rule can be added to an image. If you want to add a new retention policy, you must delete the existing policy.
+Constraints
+-----------
+
+-  Only one retention rule can be added to an image. If you want to add a new retention policy, you must delete the existing policy.
+-  You can view only the retention logs generated in the last three months.
 
 Procedure
 ---------

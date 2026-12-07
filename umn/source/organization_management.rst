@@ -8,9 +8,9 @@ Organization Management
 Scenario
 --------
 
-Organizations enable efficient management of images. Organizations are used to isolate image repositories. With each organization being limited to one company or department, images can be managed in a centralized and efficient manner. An image name needs to be unique within an organization. The same user can access different organizations as long as the user has sufficient permissions, as shown in :ref:`Figure 1 <swr_01_0014__fig1924953913304>`.
+Organizations enable efficient management of images. Organizations are used to isolate image repositories. With each organization being limited to one company or department, images can be managed in a centralized and efficient manner. An image name needs to be unique within an organization. The same user can belong to different organizations, as shown in :ref:`Figure 1 <swr_01_0014__fig1924953913304>`.
 
-You can grant different permissions, namely, read, write, and manage, to users created by the same account. For details, see :ref:`Configuring Image Permissions <swr_01_0015>`.
+You can grant different permissions (read, edit, or manage) to users created under the same account. For details, see :ref:`Configuring Image Permissions <swr_01_0015>`.
 
 .. _swr_01_0014__fig1924953913304:
 
@@ -27,7 +27,7 @@ Creating an Organization
 You can create organizations based on the organizational structure of your enterprise to facilitate image resource management. Create an organization before you push an image.
 
 #. Log in to the SWR console.
-#. In the navigation pane, choose **Organizations**. Click **Create Organization**. On the page displayed, specify **Name** and click **OK**.
+#. In the navigation pane, choose **Organizations**. Click **Create Organization** in the upper right corner. On the page displayed, specify **Name** and click **OK**.
 
    .. note::
 
@@ -38,11 +38,11 @@ You can create organizations based on the organizational structure of your enter
 Viewing the Images of an Organization
 -------------------------------------
 
-After you create an organization and push images to it, you can view the image list of the organization.
+After you create an organization and push images to it, you can view the images in the organization.
 
 #. Log in to the SWR console.
 #. In the navigation pane, choose **Organizations**. On the page displayed, click the desired organization name in the list.
-#. To view the images of this organization, click the **Images** tab.
+#. To view the images of the current organization, click the **Images** tab.
 
 Deleting an Organization
 ------------------------
@@ -55,6 +55,6 @@ Before deleting an organization, delete all the images in the organization.
 
 .. important::
 
-   Before you delete a tenant, delete its organizations first; otherwise, residual organization resources may exist. When you create an organization that has the same name with the residual organization, a message is displayed indicating that the organization already exists.
+   Before deleting a tenant, delete all associated organizations first; otherwise, residual organization resources may remain. If you subsequently create an organization with the same name as a residual organization, an error message indicates that the organization already exists.
 
 .. |image1| image:: /_static/images/en-us_image_0000002319439097.png

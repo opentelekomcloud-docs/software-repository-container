@@ -2,8 +2,8 @@
 
 .. _swr_01_0006:
 
-Basics of Docker
-================
+Container Engine Basics
+=======================
 
 A container engine is an open-source engine which allows you to create a lightweight, portable, and self-sufficient container for any application.
 
@@ -16,11 +16,11 @@ Installing Docker
 
 Before installing Docker, get a basic understanding of what Docker is and how it works. For more information, see `Docker Documentation <https://docs.docker.com>`__.
 
-Docker is compatible with almost all operating systems. Select a Docker version that best suits your needs. If you are not sure which Docker community edition to use, see https://docs.docker.com/engine/install/.
+Docker supports major operating systems. Choose a Docker version that best suits your environment. For details, see https://docs.docker.com/engine/install/.
 
 .. note::
 
-   -  To use Docker to push images to SWR, the Docker version must be between 1.11.2 (included) and 24.0.9 (included).
+   -  You can use SWR to store container images. You are advised to download Docker 18.06 or later.
    -  Bind an elastic IP address first if your server runs in a private network as the installation requires Internet connection.
 
 On a device running Linux, run the following commands to quickly install Docker:
@@ -39,19 +39,21 @@ This section walks you through the steps of using a Dockerfile to build a contai
 
 When using a browser to access a containerized application built from a Nginx image, you will see the default Nginx welcome page. In this section, you will build a new image based on the Nginx image to change the welcome message to **Hello, SWR!**
 
-#. Log in to the device running Docker as a root user.
+#. Log in to the server running Docker as **root**.
 
 #. Run the following commands to create an empty file named **Dockerfile**:
 
-   **mkdir mynginx**
+   .. code-block::
 
-   **cd mynginx**
-
-   **touch Dockerfile**
+      mkdir mynginx
+      cd mynginx
+      touch Dockerfile
 
 #. Edit Dockerfile.
 
-   **vim Dockerfile**
+   .. code-block::
+
+      vim Dockerfile
 
    Add the following instructions to the Dockerfile:
 
@@ -69,70 +71,99 @@ When using a browser to access a containerized application built from a Nginx im
 
 #. Run **docker build** [*option*] <*context path*> to build an image.
 
-   **docker build -t nginx:v1 .**
+   .. code-block::
+
+      docker build -t nginx:v1 .
 
    -  **-t nginx:v1**: specifies the image name and tag.
    -  **.**: indicates the path where the Dockerfile is located. All contents in this path are packed and sent to the Docker to build an image.
 
 #. Run the following command to check the created image. The command output shows that the nginx image has been created with a tag of v1.
 
-   **docker images**
+   .. code-block::
+
+      docker images
 
 Creating an Image Package
 -------------------------
 
 This section describes how to compress a container image into a .tar or .tar.gz package.
 
-#. Log in to the device running Docker as a root user.
+#. Log in to the server running Docker as **root**.
 
 #. Run the following command to list images.
 
-   **docker images**
+   .. code-block::
+
+      docker images
 
    Check the name and tag of the image to be compressed.
 
 #. Run the following command to compress the image into a package.
 
-   **docker save [OPTIONS] IMAGE [IMAGE...]**
+   .. code-block::
+
+      docker save [OPTIONS] IMAGE [IMAGE...]
+
+   -  *OPTIONS*: Set it to **--output** or **-o** to export the image to a file.
+   -  The output file must be in .tar or .tar.gz format.
 
    .. note::
 
-      **OPTIONS**: You can set this to **--output** or **-o**, indicating that the image is exported to a file.
+      The **docker save** command generates only TAR archive files. It does not automatically perform gzip compression even if the file name ends with .tar.gz. To generate a .tar.gz archive, pipe the output to the **gzip** command.
 
-      The file should be in either .tar or .tar.gz.
+   a. Generate a .tar file (uncompressed).
 
-   Sample:
+      Example:
 
-   .. code-block::
+      .. code-block::
 
-      $ docker save nginx:latest > nginx.tar
-      $ ls -sh nginx.tar
-      108M nginx.tar
+         docker save nginx:latest > nginx.tar
+         ls -sh nginx.tar
+         108M nginx.tar
 
-      $ docker save php:5-apache > php.tar.gz
-      $ ls -sh php.tar.gz
-      372M php.tar.gz
+         docker save php:5-apache > php.tar
+         ls -sh php.tar
+         372M php.tar
 
-      $ docker save --output nginx.tar nginx
-      $ ls -sh nginx.tar
-      108M nginx.tar
+         docker save --output nginx.tar nginx
+         ls -sh nginx.tar
+         108M nginx.tar
 
-      $ docker save -o nginx-all.tar nginx
-      $ docker save -o nginx-latest.tar nginx:latest
+         docker save -o nginx-all.tar nginx
+         docker save -o nginx-latest.tar nginx:latest
 
-Importing an Image File
------------------------
+   b. Generate a .tar.gz file (gzip-compressed):
 
-This section describes how to import an image package as an image using the **docker load** command.
+      .. code-block::
 
-There are two modes:
+         docker save php:5-apache | gzip > php.tar.gz
+         ls -sh php.tar.gz
+         108M php.tar.gz
 
-**docker load <** **Path/File name.tar**
+Importing an Image Archive
+--------------------------
 
-**docker load --input** **Path/File name.tar** or **docker load -i** **Path/File name.tar**
+-  Using a Docker Client
 
-Sample:
+   Use **docker load** to import an image archive as a local image.
 
-.. code-block::
+   There are two methods:
 
-   $ docker load --input fedora.tar
+   **docker load <** *Path/File name*\ **.tar**
+
+   **docker load --input** *Path/File name*\ **.tar** or **docker load -i** *Path/File name*\ **.tar**
+
+   Example:
+
+   **docker load --input fedora.tar**
+
+-  Using a containerd Client
+
+   Use **ctr images import** to import an image archive as a containerd image.
+
+   **ctr images import path/file-name\ .tar**
+
+   Example:
+
+   **ctr images import fedora.tar**

@@ -8,7 +8,7 @@ Pulling an Image
 Scenario
 --------
 
-To use an image stored in a repository, you need to pull it from the repository first. Then, you can use this image to deploy containerized applications in CCE or CCI. Pulling an image is actually downloading an image.
+To use an image stored in a repository, you need to pull it from the repository first. Then, you can use this image to deploy containerized applications in CCE or CCI. Pulling an image is actually downloading an image. Images are classified as public or private.
 
 You can use Docker or containerd to pull images from SWR.
 
@@ -54,7 +54,7 @@ containerd
 
    .. note::
 
-      The command is only valid for six hours after it is generated. To obtain a long-term valid command, see :ref:`Obtaining a Long-Term Valid containerd Pull/Push Command <swr_01_1001>`.
+      You can set the temporary login command to expire between 15 minutes and 24 hours after creation. For details about how to obtain a long-term download command, see :ref:`Obtaining a Long-Term Login or Image Pull/Push Command <swr_01_1000>`.
 
 #. Log in to the VM running containerd as the **root** user.
 
@@ -78,7 +78,7 @@ containerd
 
       |image5|
 
-.. |image1| image:: /_static/images/en-us_image_0000002319087477.png
+.. |image1| image:: /_static/images/en-us_image_0000002502216028.png
 .. |image2| image:: /_static/images/en-us_image_0000002000854844.png
 .. |image3| image:: /_static/images/en-us_image_0000002037053129.png
 .. |image4| image:: /_static/images/en-us_image_0000002001013122.png
