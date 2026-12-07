@@ -5,8 +5,8 @@
 Querying Quotas
 ===============
 
-Description
------------
+Function
+--------
 
 Query quota information.
 
@@ -20,7 +20,7 @@ URI
 
 GET /v2/manage/projects/{project_id}/quotas
 
-.. table:: **Table 1** Path parameter
+.. table:: **Table 1** Path parameters
 
    ========== ========= ====== ===========
    Parameter  Mandatory Type   Description
@@ -33,24 +33,27 @@ Request Parameters
 
 .. table:: **Table 2** Request header parameters
 
-   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | Parameter       | Mandatory       | Type            | Description                                                                                                                                              |
-   +=================+=================+=================+==========================================================================================================================================================+
-   | Content-Type    | Yes             | String          | Message body type (format). The value can be **application/json** or **charset=utf-8 application/json**.                                                 |
-   |                 |                 |                 |                                                                                                                                                          |
-   |                 |                 |                 | Default value: **application/json**                                                                                                                      |
-   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
-   | X-Auth-Token    | Yes             | String          | User token.                                                                                                                                              |
-   |                 |                 |                 |                                                                                                                                                          |
-   |                 |                 |                 | The token can be obtained by calling the IAM API used to obtain a user token. The value of **X-Subject-Token** in the response header is the user token. |
-   +-----------------+-----------------+-----------------+----------------------------------------------------------------------------------------------------------------------------------------------------------+
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | Parameter       | Mandatory       | Type            | Description                                                                                                                                             |
+   +=================+=================+=================+=========================================================================================================================================================+
+   | Content-Type    | Yes             | String          | Message body type (format). The value can be:                                                                                                           |
+   |                 |                 |                 |                                                                                                                                                         |
+   |                 |                 |                 | -  **application/json;charset=utf-8**                                                                                                                   |
+   |                 |                 |                 | -  **application/json**                                                                                                                                 |
+   |                 |                 |                 |                                                                                                                                                         |
+   |                 |                 |                 | Default value: **application/json**                                                                                                                     |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
+   | X-Auth-Token    | Yes             | String          | User token.                                                                                                                                             |
+   |                 |                 |                 |                                                                                                                                                         |
+   |                 |                 |                 | You can obtain the token by calling the IAM API used to obtain a user token. The value of **X-Subject-Token** in the response header is the user token. |
+   +-----------------+-----------------+-----------------+---------------------------------------------------------------------------------------------------------------------------------------------------------+
 
 Response Parameters
 -------------------
 
 **Status code: 200**
 
-.. table:: **Table 3** Response body parameter
+.. table:: **Table 3** Response body parameters
 
    +-----------+--------------------------------------------------------------------------------------------------+-----------------+
    | Parameter | Type                                                                                             | Description     |
@@ -62,14 +65,21 @@ Response Parameters
 
 .. table:: **Table 4** ShowQuota
 
-   =========== ======= ============
-   Parameter   Type    Description
-   =========== ======= ============
-   quota_limit Integer Quota limit.
-   quota_key   String  Quota type.
-   unit        String  Unit.
-   used        Integer Used quota.
-   =========== ======= ============
+   +-----------------------+-----------------------+-------------------------------------------------------------------------+
+   | Parameter             | Type                  | Description                                                             |
+   +=======================+=======================+=========================================================================+
+   | quota_limit           | Integer               | Quota limit.                                                            |
+   +-----------------------+-----------------------+-------------------------------------------------------------------------+
+   | quota_key             | String                | Quota type.                                                             |
+   |                       |                       |                                                                         |
+   |                       |                       | The options are as follows:                                             |
+   |                       |                       |                                                                         |
+   |                       |                       | -  **namespace**: name of the organization that a repository belongs to |
+   +-----------------------+-----------------------+-------------------------------------------------------------------------+
+   | unit                  | String                | Unit.                                                                   |
+   +-----------------------+-----------------------+-------------------------------------------------------------------------+
+   | used                  | Integer               | Used quota.                                                             |
+   +-----------------------+-----------------------+-------------------------------------------------------------------------+
 
 Example Request
 ---------------
@@ -83,7 +93,7 @@ Example Response
 
 **Status code: 200**
 
-The quota information is returned successfully.
+Quota information queried.
 
 .. code-block::
 
@@ -100,11 +110,11 @@ The quota information is returned successfully.
 Status Codes
 ------------
 
-============ ======================
-Status Codes Description
-============ ======================
-200          Succeeded.
-400          Request error.
-401          Authentication failed.
-500          Internal error.
-============ ======================
+=========== ======================
+Status Code Description
+=========== ======================
+200         Succeeded.
+400         Request error.
+401         Authentication failed.
+500         Internal error.
+=========== ======================

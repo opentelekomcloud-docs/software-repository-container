@@ -8,7 +8,7 @@ Organization Management
 -  :ref:`Creating an Organization <swr_02_0026>`
 -  :ref:`Querying Organizations <swr_02_0028>`
 -  :ref:`Deleting an Organization <swr_02_0027>`
--  :ref:`Querying Details About an Organization <swr_02_0029>`
+-  :ref:`Querying Details of an Organization <swr_02_0029>`
 
 .. toctree::
    :maxdepth: 1
@@ -17,4 +17,4 @@ Organization Management
    creating_an_organization
    querying_organizations
    deleting_an_organization
-   querying_details_about_an_organization
+   querying_details_of_an_organization
